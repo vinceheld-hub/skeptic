@@ -1,0 +1,28 @@
+{
+  "description": "Tells Claude once when the work since the last prompt has grown large, when the user repeats a complaint and when the user asks whether Claude is sure. Prints nothing otherwise.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/watch.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/watch.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

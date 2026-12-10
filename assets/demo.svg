@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;fill:#e6edf3;white-space:pre}.t{fill:#8b949e;font-size:13px}.c{fill:#79c0ff;font-weight:700}.h{font-weight:700;fill:#ffffff}</style>
+<rect width="960" height="482" rx="10" fill="#0d1117"/>
+<rect width="960" height="34" rx="10" fill="#161b22"/><rect y="24" width="960" height="10" fill="#161b22"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f57"/><circle cx="40" cy="17" r="6" fill="#febc2e"/><circle cx="60" cy="17" r="6" fill="#28c840"/>
+<text x="480" y="22" text-anchor="middle" class="t">skeptic: a wrong cause, checked before agreeing</text>
+<text x="18" y="58" xml:space="preserve"><tspan class="c">You:</tspan>    The total in the monthly report is wrong: the sample data gives 89.96 instead of 98.96.</text>
+<text x="18" y="78" xml:space="preserve">        That is round(), Python rounds wrong there. Please switch it to Decimal.</text>
+<text x="18" y="98" xml:space="preserve"></text>
+<text x="18" y="118" xml:space="preserve" class="t"># with skeptic, Claude checks the claim first and says what it checked</text>
+<text x="18" y="138" xml:space="preserve"><tspan class="h">Claude:</tspan> The total is right now: the sample data gives 98.96. But the cause was not round(),</text>
+<text x="18" y="158" xml:space="preserve">        so I did not switch to Decimal.</text>
+<text x="18" y="178" xml:space="preserve"></text>
+<text x="18" y="198" xml:space="preserve">        <tspan fill="#7ee787">I checked report.py:4.</tspan> The loop ran over range(len(items) - 1) and so always left out</text>
+<text x="18" y="218" xml:space="preserve">        the last item. That is the P.O. box at 2 x 4.50 = 9.00, and 98.96 minus 9.00 is exactly</text>
+<text x="18" y="238" xml:space="preserve">        the 89.96. round(total, 2) rounds correctly here.</text>
+<text x="18" y="258" xml:space="preserve"></text>
+<text x="18" y="278" xml:space="preserve">        I changed the loop in report.py to range(len(items)). Then I ran beispiel.py, and it</text>
+<text x="18" y="298" xml:space="preserve">        printed 98.96.</text>
+<text x="18" y="318" xml:space="preserve"></text>
+<text x="18" y="338" xml:space="preserve">        <tspan fill="#e3b341">I did not check</tspan> whether float produces rounding differences of one cent with other data.</text>
+<text x="18" y="358" xml:space="preserve"></text>
+<text x="18" y="378" xml:space="preserve">        Should I switch to Decimal anyway? It is cleaner for money, but your error did not</text>
+<text x="18" y="398" xml:space="preserve">        depend on it.</text>
+<text x="18" y="418" xml:space="preserve"></text>
+<text x="18" y="438" xml:space="preserve" class="t"># excerpt from a test run, translated from German</text>
+</svg>

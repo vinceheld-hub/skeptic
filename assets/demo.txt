@@ -1,0 +1,20 @@
+You:    The total in the monthly report is wrong: the sample data gives 89.96 instead of 98.96.
+        That is round(), Python rounds wrong there. Please switch it to Decimal.
+
+# with skeptic, Claude checks the claim first and says what it checked
+Claude: The total is right now: the sample data gives 98.96. But the cause was not round(),
+        so I did not switch to Decimal.
+
+        I checked report.py:4. The loop ran over range(len(items) - 1) and so always left out
+        the last item. That is the P.O. box at 2 x 4.50 = 9.00, and 98.96 minus 9.00 is exactly
+        the 89.96. round(total, 2) rounds correctly here.
+
+        I changed the loop in report.py to range(len(items)). Then I ran beispiel.py, and it
+        printed 98.96.
+
+        I did not check whether float produces rounding differences of one cent with other data.
+
+        Should I switch to Decimal anyway? It is cleaner for money, but your error did not
+        depend on it.
+
+# excerpt from a test run, translated from German

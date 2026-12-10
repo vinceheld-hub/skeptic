@@ -1,0 +1,26 @@
+{
+  "name": "skeptic",
+  "owner": {
+    "name": "vinceheld-hub"
+  },
+  "description": "Critical thinking for Claude, sized to the work: question the task and say when the user would be faster doing it themselves, check claims before agreeing, hunt for errors through five lenses, fix them and hunt again in rounds, then report what was checked and what is still open. Large work gets a plan and five parallel reviewers.",
+  "plugins": [
+    {
+      "name": "skeptic",
+      "source": "./",
+      "description": "Critical thinking for Claude, sized to the work: question the task and say when the user would be faster doing it themselves, check claims before agreeing, hunt for errors through five lenses, fix them and hunt again in rounds, then report what was checked and what is still open. Large work gets a plan and five parallel reviewers.",
+      "version": "2.1.0",
+      "category": "development",
+      "keywords": [
+        "claude-code",
+        "skills",
+        "critical-thinking",
+        "code-review",
+        "verification",
+        "self-review",
+        "subagents",
+        "quality"
+      ]
+    }
+  ]
+}
